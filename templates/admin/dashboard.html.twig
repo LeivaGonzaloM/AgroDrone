@@ -1,0 +1,49 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block content_title %}Panel de AgroDrone{% endblock %}
+
+{% block main %}
+    <style>
+        .agro-modules { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+        .agro-card {
+            display:block; padding:20px; border-radius:10px; text-decoration:none;
+            background: var(--body-bg, #f8fbf6);
+            color: var(--text-color, #23402a);
+            border: 1px solid var(--border-color, #dbe7d3);
+            box-shadow: 0 2px 8px rgba(0,0,0,.04);
+        }
+        .agro-card:hover { border-color: var(--link-color, #4f8a3d); text-decoration:none; }
+        .agro-card .icon { font-size:24px; margin-bottom:10px; color: var(--link-color, #4f8a3d); }
+        .agro-card .title { font-size:18px; font-weight:700; }
+        .agro-card .sub { font-size:13px; color: var(--text-muted-color, #5f7d66); margin-top:6px; }
+        .agro-alert {
+            margin-top: 24px; padding: 24px; border-radius: 12px; text-align: center;
+            background: rgba(79, 138, 61, 0.12);
+            border: 1px solid rgba(79, 138, 61, 0.35);
+            color: var(--text-color, #23402a);
+        }
+        .agro-alert h3 { margin: 0 0 8px; color: var(--link-color, #4f8a3d); }
+        .agro-alert p { margin: 0; color: var(--text-muted-color, #5f7d66); }
+    </style>
+
+    {% if tieneRolOperativo %}
+        <p>Bienvenido al sistema de gestion agricola con drones. Selecciona un modulo para comenzar.</p>
+
+        <div class="agro-modules">
+            {% for modulo in modulos %}
+                <a href="{{ modulo.url }}" class="agro-card">
+                    <div class="icon"><i class="fa {{ modulo.icono }}"></i></div>
+                    <div class="title">{{ modulo.nombre }}</div>
+                    <div class="sub">Ingresar al modulo</div>
+                </a>
+            {% else %}
+                <p>No hay modulos disponibles para tu rol.</p>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="agro-alert">
+            <h3>Acceso pendiente</h3>
+            <p>Solicitar rol al administrador para comenzar a operar</p>
+        </div>
+    {% endif %}
+{% endblock %}

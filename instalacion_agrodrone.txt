@@ -1,0 +1,134 @@
+INSTALACION DEL PROYECTO AGRODRONE
+=================================
+
+Este documento explica como instalar y ejecutar el proyecto AgroDrone en otra computadora (Windows, macOS o Linux) de forma local.
+
+1. REQUISITOS PREVIOS
+---------------------
+- PHP 8.4 o superior (recomendado el que use el proyecto; verificar con: php -v)
+- Composer 2.x (https://getcomposer.org/)
+- Symfony CLI (opcional pero recomendado: https://symfony.com/download)
+- MySQL o MariaDB en ejecucion
+- Git (opcional, si se clona el repositorio)
+- Extensiones PHP comunes de Symfony/Doctrine: ctype, iconv, pdo_mysql, intl, mbstring, xml, zip, gd (segun entorno)
+
+Para verificar requisitos con Symfony CLI:
+  symfony check:requirements
+
+2. OBTENER EL PROYECTO
+----------------------
+Opcion A: copiar la carpeta completa del proyecto.
+Opcion B: clonar el repositorio git.
+
+Ejemplo:
+  git clone https://github.com/LeivaGonzaloM/AgroDrone.git
+  cd agro_drone
+
+3. INSTALAR DEPENDENCIAS PHP
+----------------------------
+En la raiz del proyecto ejecutar:
+  composer install
+
+Si no tienes Symfony CLI, igualmente funciona con PHP y Composer.
+
+4. CONFIGURAR LA BASE DE DATOS (.env)
+-------------------------------------
+El proyecto usa la configuracion de base de datos del archivo .env.
+
+1) Abrir el archivo .env en la raiz del proyecto.
+2) Buscar la variable DATABASE_URL.
+3) Ajustar usuario, contrasena, host, puerto y nombre de base de datos segun tu equipo.
+
+Ejemplo MySQL/MariaDB:
+  DATABASE_URL="mysql://USUARIO:CONTRASENA@127.0.0.1:3306/agro_drone?serverVersion=8.0&charset=utf8mb4"
+
+Notas:
+- Reemplaza USUARIO y CONTRASENA por los de tu MySQL local.
+- Ajusta serverVersion a la version real de tu motor (MySQL o MariaDB).
+- El archivo .env viene en el repositorio para facilitar la configuracion. Ajusta DATABASE_URL en tu equipo antes de ejecutar el proyecto.
+- Opcionalmente puedes usar .env.local para sobreescrituras locales (no se commitea).
+
+5. CREAR LA BASE DE DATOS
+-------------------------
+Ejecutar:
+  php bin/console doctrine:database:create
+
+Si la base ya existe, este paso puede omitirse.
+
+6. EJECUTAR MIGRACIONES
+-----------------------
+Crear las tablas del proyecto:
+  php bin/console doctrine:migrations:migrate
+
+Cuando pregunte confirmacion, responder yes (o usar --no-interaction).
+
+7. CARGAR USUARIOS DE PRUEBA (FIXTURES)
+---------------------------------------
+Ejecutar:
+  php bin/console doctrine:fixtures:load
+
+Este comando borra datos existentes y carga los usuarios de prueba.
+
+Credenciales de prueba:
+- Administrador: admin@agrodrone.test / admin123
+- Piloto: piloto@agrodrone.test / piloto123
+- Supervisor: supervisor@agrodrone.test / supervisor123
+
+8. VERIFICAR CARPETA DE ARCHIVOS
+--------------------------------
+La carpeta public/uploads debe existir para adjuntos. Si no existe:
+  mkdir -p public/uploads
+
+En Windows PowerShell:
+  New-Item -ItemType Directory -Force -Path public\uploads
+
+9. LEVANTAR EL SERVIDOR
+-----------------------
+Con Symfony CLI (recomendado):
+  symfony server:start
+
+Luego abrir la URL indicada (normalmente http://127.0.0.1:8000).
+
+Alternativa con PHP integrado:
+  php -S 127.0.0.1:8000 -t public
+
+Luego abrir:
+  http://127.0.0.1:8000
+
+10. USO DEL SISTEMA
+-------------------
+- La ruta inicial redirige al login si no hay sesion.
+- Login: /login
+- Registro: /register
+- Panel: /admin (solo usuarios autenticados)
+
+Permisos:
+- ROLE_ADMIN: acceso total, puede ver/crear/editar/eliminar/exportar.
+- ROLE_PILOTO: solo Misiones, Archivos y Mantenimientos; puede ver y agregar.
+- ROLE_SUPERVISOR: solo Misiones, Archivos y Mantenimientos; puede ver, agregar, editar y exportar PDF/Excel; no puede eliminar.
+
+11. COMANDOS UTILES DE VERIFICACION
+----------------------------------
+  php bin/console lint:container
+  php bin/console lint:twig templates
+  php bin/console lint:yaml config
+  php bin/console doctrine:schema:validate
+
+12. PROBLEMAS COMUNES
+--------------------
+- Error de conexion a BD: revisar DATABASE_URL, usuario, contrasena, puerto y que MySQL/MariaDB este iniciado.
+- Error de permisos en var/: dar permisos de escritura a las carpetas var/ y public/uploads.
+- Login recarga sin entrar: verificar que APP_SECRET tenga valor en .env y limpiar cache:
+    php bin/console cache:clear
+- Cambios no se ven: limpiar cache:
+    php bin/console cache:clear
+- Error al exportar PDF/Excel: ejecutar composer install para asegurar dompdf y phpspreadsheet.
+
+13. RESUMEN RAPIDO (COPIAR Y PEGAR)
+-----------------------------------
+composer install
+# configurar DATABASE_URL en .env
+php bin/console doctrine:database:create
+php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console doctrine:fixtures:load --no-interaction
+symfony server:start

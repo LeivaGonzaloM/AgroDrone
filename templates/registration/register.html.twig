@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Registro{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dcefd8 0%, #f4f8ef 45%, #d8e8f5 100%);
+            color: #23402a;
+        }
+        .auth-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #dbe7d3;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(45, 80, 40, 0.12);
+            padding: 32px;
+        }
+        h1 {
+            margin: 0;
+            color: #2f6b3a;
+            font-size: 28px;
+            text-align: center;
+        }
+        p.sub {
+            text-align: center;
+            color: #5f7d66;
+            margin: 8px 0 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #bfd0b8;
+            border-radius: 8px;
+            margin-bottom: 14px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #4f8a3d;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #427533;
+        }
+        .links {
+            text-align: center;
+            margin-top: 16px;
+        }
+        .links a {
+            color: #2f6b3a;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="auth-wrap">
+        <div class="auth-card">
+            <h1>AgroDrone</h1>
+            <p class="sub">Registro para operar el sistema de campo</p>
+
+            {{ form_start(registrationForm) }}
+                {{ form_row(registrationForm.nombre) }}
+                {{ form_row(registrationForm.apellido) }}
+                {{ form_row(registrationForm.email) }}
+                {{ form_row(registrationForm.plainPassword) }}
+                
+                <br>
+                <button type="submit" class="btn">Crear cuenta</button>
+            {{ form_end(registrationForm) }}
+
+            <div class="links"><a href="{{ path('app_login') }}">Ya tengo cuenta</a></div>
+        </div>
+    </div>
+{% endblock %}
